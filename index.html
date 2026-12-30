@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявка покупателя · Плазма</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 42 36" width="39" height="34" aria-hidden="true"><path fill="#1167d8" d="M1 30 14 5h12L13 30Z"/><path fill="#13b398" d="M17 30 30 5h11L28 30Z"/></svg>ПЛАЗМА</div>
+<span class="subtitle">Кабинет покупателя</span>
+<label class="demo">Демо <select id="demo" disabled aria-label="Сценарий демонстрации"><option>1 · Заявка принята</option><option>2 · Идёт подбор</option><option selected>3 · Предложение</option><option>4 · После согласования</option></select></label>
+</div></header>
+<main class="wrap">
+<p id="loading" role="status">Загружаем заявку…</p>
+<noscript>Для просмотра заявки включите JavaScript.</noscript>
+<div id="page" hidden>
+<div class="head"><h1 id="number"></h1><details id="payer"><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V4h10v17m0-12h5v12M9 8h2m-2 4h2m-2 4h2"/></svg><span id="company"></span><span class="reveal">Реквизиты</span></summary><dl id="fields"></dl></details></div>
+<div class="hero">
+<section class="status" aria-labelledby="stage">
+<div class="intro">
+  <div class="ring" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle id="arc" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="100" transform="rotate(-90 50 50)"/></svg>
+    <strong id="percent"></strong>
+  </div>
+  <div class="copy">
+    <div class="cap">Подбор товаров<a href="#items" class="jump">К товарам ↓</a></div>
+    <div aria-live="polite"><h2 id="stage" tabindex="-1"></h2><p id="explain"></p></div>
+  </div>
+</div>
+<div class="strip"><span id="tag"></span><span id="detail"></span></div>
+<ol id="progress" aria-label="Этапы заявки"><li><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H5V3h1m8 0v6h5M8 14l3 3 5-6"/></svg></span><b></b></li><li><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg></span><b></b></li><li><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h4"/></svg></span><b></b></li><li><span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></svg></span><b></b></li></ol></section>
+<section class="bill"><div id="invoice"></div></section>
+</div>
+<section id="items" tabindex="-1" class="goods" aria-label="Товарные позиции">
+<div class="toolbar"><h2>Позиции заявки <span id="count" aria-live="polite"></span></h2><div id="filters" role="group" aria-label="Фильтр по наличию предложения"><button>Все</button><button>Подобраны</button><button>В подборе</button></div></div>
+<div id="message"></div>
+<div id="columns" class="grid"><span>В вашей заявке</span><span>Предложение поставщика</span><span>Кол-во</span><span>Цена за ед.</span><span>Сумма</span><span>Отгрузка</span></div>
+<div id="rows" aria-live="polite"></div><div id="total"></div>
+</section>
+<footer>Учебная заявка · Все реквизиты вымышлены. Счёт не предназначен для оплаты.</footer>
+</div>
+</main>
+<dialog id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title">Согласовать предложение?</h2><p>Сумма предложения — <strong id="confirm-price"></strong>. <span id="remainder"></span> Это демонстрация, данные никуда не отправляются.</p><form method="dialog"><button value="close">Назад</button><button class="primary" value="yes">Согласовать</button></form></dialog>
+</body></html>
